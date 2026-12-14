@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://greeftzrtozvpohovbhz.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0810">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Meu Bolso">
+  <meta name="description" content="Seus gastos, mesmo quando a internet falha.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>Meu Bolso</title>
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Meu Bolso, início"><span class="brand-icon">m</span><span>meu bolso<span class="brand-dot">.</span></span></a>
+      <button id="sign-out" class="quiet-button" type="button" hidden>Sair</button>
+    </header>
+
+    <main>
+      <section id="auth-view" class="auth-view">
+        <p class="eyebrow auth-eyebrow"><span></span> SEU ESPAÇO FINANCEIRO</p>
+        <h1>Seu dinheiro.<br><em>No seu ritmo.</em></h1>
+        <p class="intro">Um lugar simples para cuidar dos seus gastos, até quando a internet não acompanha você.</p>
+        <div class="login-scene" aria-hidden="true">
+          <div class="scene-orbit orbit-one"></div>
+          <div class="scene-orbit orbit-two"></div>
+          <div class="scene-glow"></div>
+          <div class="cyber-core">
+            <div class="core-back"></div><div class="core-shell"><div class="core-ring"><div class="core-inner"><div class="core-heart"></div></div></div><i class="core-line core-line-one"></i><i class="core-line core-line-two"></i><i class="core-line core-line-three"></i><i class="core-line core-line-four"></i></div>
+          </div>
+          <div class="scene-badge"><span>✦</span><div>CONTROLE TOTAL<small>seu centro financeiro</small></div></div>
+        </div>
+        <div class="auth-panel">
+        <div class="auth-panel-heading"><div><p id="auth-panel-eyebrow" class="eyebrow">BEM-VINDO DE VOLTA</p><h2 id="auth-panel-title">Acesse sua conta</h2></div><span aria-hidden="true">↗</span></div>
+        <form id="auth-form" class="form-stack">
+          <label for="email">E-mail<input id="email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required></label>
+          <label for="password">Senha<input id="password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required></label>
+          <button id="auth-submit" class="button primary" type="submit">Entrar na minha conta <span>↗</span></button>
+          <p id="auth-status" class="status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="auth-switch"><span id="auth-switch-label">Ainda não tem uma conta?</span> <button id="auth-switch" class="link-button" type="button">Criar conta</button></p>
+        </div>
+        <p class="small-note">É preciso internet para entrar pela primeira vez. Seus gastos são vinculados à sua conta.</p>
+      </section>
+
+      <section id="app-view" hidden>
+        <div class="welcome">
+          <div><p class="eyebrow">UM DIA DE CADA VEZ</p><h1>Seu dinheiro,<br><em>mais claro.</em></h1></div>
+          <span class="welcome-spark" aria-hidden="true">✳</span>
+        </div>
+        <div class="connection-row"><div id="connection" class="connection" role="status" aria-live="polite"></div><button id="sync" class="link-button sync-button" type="button">Sincronizar</button></div>
+        <article class="balance-card">
+          <div class="card-top"><span>SEUS GASTOS NO MÊS</span><span aria-hidden="true">↗</span></div>
+          <strong id="total">R$ 0,00</strong>
+          <p id="count">Nenhum gasto neste mês</p>
+          <div class="card-footer"><span>MEU BOLSO</span><span>✳</span></div>
+        </article>
+        <div class="totals-grid">
+          <div class="metric-card"><span>ENTRADAS NO MÊS</span><strong id="income-total">R$ 0,00</strong></div>
+          <div class="metric-card"><span>SALDO NO MÊS</span><strong id="balance-total">R$ 0,00</strong></div>
+        </div>
+        <div class="month-row">
+          <div><p class="eyebrow">ACOMPANHE DE PERTO</p><h2>Seus gastos</h2></div>
+          <label class="month-label" for="month"><span class="sr-only">Mês dos gastos</span><input id="month" type="month"></label>
+        </div>
+        <p id="app-status" class="status" role="status" aria-live="polite"></p>
+        <div id="expense-list" class="expense-list"></div>
+        <div id="empty" class="empty" hidden><span>✦</span><strong>Um bom começo.</strong><p>Suas movimentações aparecem aqui. Que tal adicionar a primeira?</p></div>
+
+        <details class="shortcut" open>
+          <summary><span class="shortcut-icon">◈</span><span><strong>Visão por categoria</strong><small>Distribuição das saídas no mês</small></span><span class="shortcut-arrow">＋</span></summary>
+          <div id="report" class="shortcut-content report"></div>
+        </details>
+        <details class="shortcut">
+          <summary><span class="shortcut-icon">◎</span><span><strong>Limites e metas</strong><small>Limite geral e por categoria</small></span><span class="shortcut-arrow">＋</span></summary>
+          <div class="shortcut-content">
+            <p>Defina limites para o mês selecionado. Use zero para remover um limite.</p>
+            <form id="budget-form" class="form-stack">
+              <label for="budget-category">Limite para<select id="budget-category"></select></label>
+              <label for="budget-amount">Valor (R$)<input id="budget-amount" type="number" inputmode="decimal" min="0" max="9999999999.99" step="0.01" required></label>
+              <button class="button secondary" type="submit">Salvar limite</button>
+              <p id="budget-status" class="status" role="status" aria-live="polite"></p>
+            </form>
+            <div id="budgets"></div>
+          </div>
+        </details>
+        <details class="shortcut">
+          <summary><span class="shortcut-icon">◇</span><span><strong>Minhas categorias</strong><small>Organize do seu jeito</small></span><span class="shortcut-arrow">＋</span></summary>
+          <form id="category-form" class="shortcut-content form-stack">
+            <label for="new-category">Nome da nova categoria<input id="new-category" maxlength="70" placeholder="Ex.: Educação" required></label>
+            <button class="button secondary" type="submit">Adicionar categoria</button>
+            <p id="category-status" class="status" role="status" aria-live="polite"></p>
+            <div id="custom-categories" class="category-tags"></div>
+          </form>
+        </details>
+        <details class="shortcut">
+          <summary><span class="shortcut-icon">◌</span><span><strong>Lembretes no iPhone</strong><small>Notificações com o site fechado</small></span><span class="shortcut-arrow">＋</span></summary>
+          <div class="shortcut-content">
+            <p>Lembrete diário às 20h no horário de Brasília e aviso quando um limite mensal for ultrapassado. É necessário configurar o serviço de notificações no servidor e adicionar o site à Tela de Início no iPhone.</p>
+            <div class="shortcut-buttons"><button id="enable-push" class="button secondary" type="button">Ativar lembretes</button><button id="disable-push" class="button secondary" type="button">Desativar</button></div>
+            <p id="push-status" class="status" role="status" aria-live="polite"></p>
+            <p>As notificações dependem de conexão, permissões e entrega pelo iOS; podem atrasar. Não substituem o acompanhamento no site.</p>
+          </div>
+        </details>
+
+        <details class="shortcut">
+          <summary><span class="shortcut-icon">⌁</span><span><strong>Atalhos e Apple Pay</strong><small>Registre sem abrir o site</small></span><span class="shortcut-arrow">＋</span></summary>
+          <div class="shortcut-content">
+            <p>Use a mesma chave secreta para a automação da Carteira e o Toque Atrás. Criar uma chave nova revoga a anterior: atualize todos os atalhos que a utilizavam. A chave permite adicionar gastos à sua conta; não compartilhe.</p>
+            <div class="shortcut-buttons"><button id="create-key" class="button secondary" type="button">Criar chave</button><button id="revoke-key" class="button secondary" type="button">Revogar</button></div>
+            <div id="key-area" hidden><label for="shortcut-key">Chave secreta (exibida uma vez)<input id="shortcut-key" readonly type="text"></label><button class="link-button copy" data-copy="shortcut-key" type="button">Copiar chave</button></div>
+            <p id="shortcut-status" class="status" role="status" aria-live="polite"></p>
+            <label for="shortcut-url">URL da solicitação<input id="shortcut-url" readonly type="url"></label><button class="link-button copy" data-copy="shortcut-url" type="button">Copiar URL</button>
+            <label for="shortcut-apikey">Chave pública para apikey<input id="shortcut-apikey" readonly type="text"></label><button class="link-button copy" data-copy="shortcut-apikey" type="button">Copiar chave pública</button>
+            <details class="inner-guide" open>
+            <summary>Apple Pay: registrar automaticamente</summary>
+            <p>Configure no app Atalhos: o site não pode criar a automação por você. Use somente para compras em reais (BRL). A Carteira pode não informar a moeda, e o site não faz conversão.</p>
+            <ol>
+              <li>Crie e copie a chave secreta acima. No app <strong>Atalhos → Automação → ＋</strong>, escolha <strong>Transação</strong> ou <strong>Carteira</strong>, conforme o iOS. Selecione um cartão da Carteira usado somente para compras em reais e deixe os filtros de estabelecimento e categoria abertos.</li>
+              <li>Se aparecer a opção <strong>Executar Imediatamente</strong>, selecione-a. Crie uma automação vazia. Autorize o acesso à rede se o iPhone solicitar.</li>
+              <li>Adicione uma ação <strong>Texto</strong> e cole a chave secreta. Guarde essa saída como variável <strong>Chave</strong>. Não compartilhe a automação.</li>
+              <li>Adicione uma ação <strong>Texto</strong>. Insira a variável <strong>Entrada do Atalho</strong> (ou <strong>Transação</strong>), toque nela e selecione o detalhe <strong>Estabelecimento</strong> (Merchant). Use <strong>Substituir Texto</strong> com expressão regular <code>^\s+|\s+$</code> e substituição vazia para retirar espaços das pontas. Guarde o resultado como variável <strong>Loja</strong>.</li>
+              <li>Adicione <strong>Se Loja não tiver valor</strong>: use <strong>Pedir Entrada</strong> (Texto) para perguntar o estabelecimento e defina novamente a variável <strong>Loja</strong> com a resposta. Feche o bloco <strong>Se</strong>.</li>
+              <li>Obtenha o detalhe <strong>Valor</strong> (Amount) da mesma <strong>Entrada do Atalho</strong>. Se necessário, use <strong>Obter Números da Entrada</strong> e guarde o resultado como variável <strong>Valor</strong>. Se não houver número, use <strong>Pedir Entrada</strong> (Número) e defina <strong>Valor</strong> com a resposta. Adicione outro <strong>Se</strong>: se <strong>Valor</strong> for menor que <strong>0,01</strong>, peça novamente um valor em reais e atualize a variável.</li>
+              <li>Adicione <strong>Data</strong> com a data atual e <strong>Formatar Data</strong> com formato personalizado <strong>yyyy-MM-dd</strong>. Essa é a data de execução, que pode diferir da compra.</li>
+              <li>Adicione <strong>Obter Conteúdo de URL</strong>, cole a URL acima e escolha <strong>POST</strong>. Adicione o cabeçalho <strong>apikey</strong> com a chave pública acima. No corpo <strong>JSON</strong>, adicione os campos abaixo:</li>
+            </ol>
+            <ul>
+              <li><strong>p_key</strong> (Texto): variável Chave.</li>
+              <li><strong>p_description</strong> (Texto): variável Loja.</li>
+              <li><strong>p_amount</strong> (Número): variável Valor, positiva e com até duas casas decimais.</li>
+              <li><strong>p_category</strong> (Texto): <strong>Outros</strong>. Você pode mudar a categoria no site depois.</li>
+              <li><strong>p_date</strong> (Texto): data formatada.</li>
+            </ul>
+            <ol start="9">
+              <li>Após a solicitação, use <strong>Obter Valor do Dicionário</strong> com a chave <strong>saved</strong> e adicione <strong>Se</strong>: somente se for verdadeiro, mostre a notificação “Gasto salvo no Meu Bolso”; caso contrário, mostre um alerta de erro.</li>
+              <li>Salve e teste primeiro com uma compra presencial pequena. Confira no site o estabelecimento e o valor com centavos. Se os detalhes não estiverem disponíveis no seu iPhone, use as perguntas acima; se não conseguir configurá-los, não ative o envio automático.</li>
+            </ol>
+            <p>A automação exige internet e pode atrasar ou não disparar; compras online não são garantidas. A aproximação não comprova pagamento concluído. Compras recusadas, cancelamentos e estornos podem exigir correção manual. Se não houver confirmação de salvamento, confira o site antes de repetir para evitar duplicação.</p>
+            </details>
+            <details class="inner-guide">
+            <summary>Toque Atrás: registrar manualmente</summary>
+            <p>Monte este atalho no iPhone. Ele precisa de internet; sem conexão, registre o gasto pelo site.</p>
+            <ol>
+              <li>Crie e copie a chave. No app <strong>Atalhos</strong>, crie um atalho e adicione uma ação <strong>Texto</strong> com essa chave. Não compartilhe o atalho.</li>
+              <li>Adicione duas ações <strong>Solicitar Entrada</strong>: descrição (Texto) e valor em reais (Número, positivo, até duas casas decimais).</li>
+              <li>Crie uma <strong>Lista</strong> com Alimentação, Transporte, Casa, Saúde, Lazer, Contas e Outros; adicione <strong>Escolher da Lista</strong>.</li>
+              <li>Adicione <strong>Data</strong> atual e <strong>Formatar Data</strong>, com formato personalizado <strong>yyyy-MM-dd</strong>.</li>
+              <li>Adicione <strong>Obter Conteúdo de URL</strong>, cole a URL abaixo, escolha <strong>POST</strong> e acrescente o cabeçalho <strong>apikey</strong> com a chave pública.</li>
+              <li>Defina o corpo como <strong>JSON</strong> e adicione <strong>p_key</strong>, <strong>p_description</strong>, <strong>p_amount</strong>, <strong>p_category</strong> e <strong>p_date</strong>, usando as variáveis das ações anteriores. O valor deve ser do tipo Número; os demais, Texto.</li>
+              <li>Use <strong>Obter Valor do Dicionário</strong> para ler <strong>saved</strong> e mostre uma notificação de sucesso somente se for verdadeiro. Caso contrário, mostre um alerta.</li>
+              <li>Salve o atalho e selecione-o em <strong>Ajustes → Acessibilidade → Toque → Toque Atrás</strong>.</li>
+            </ol>
+            <p>Se não houver confirmação, confira seus gastos antes de tentar novamente para evitar duplicação.</p>
+            </details>
+          </div>
+        </details>
+        <details class="shortcut">
+          <summary><span class="shortcut-icon">↻</span><span><strong>Reconectar minha conta</strong><small>Use se a sessão expirar</small></span><span class="shortcut-arrow">＋</span></summary>
+          <form id="reconnect-form" class="shortcut-content form-stack">
+            <p>Entre novamente para sincronizar, sem apagar os gastos que estão neste aparelho.</p>
+            <label for="reconnect-password">Senha da conta<input id="reconnect-password" type="password" autocomplete="current-password" required></label>
+            <button id="reconnect" class="button secondary" type="submit">Reconectar e sincronizar</button>
+            <p id="reconnect-status" class="status" role="status" aria-live="polite"></p>
+          </form>
+        </details>
+        <p class="offline-note">✳ &nbsp;Sem internet? Seus novos gastos ficam neste aparelho até a próxima sincronização.</p>
+        <button id="add" class="add-button" type="button"><span>＋</span> Nova movimentação</button>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="expense-dialog">
+    <form id="expense-form" class="form-stack">
+      <div class="dialog-heading"><div><p class="eyebrow">ANOTAÇÃO RÁPIDA</p><h2 id="expense-title">Nova movimentação</h2></div><button id="close" class="close" type="button" aria-label="Fechar">×</button></div>
+      <label for="kind">Tipo<select id="kind" name="kind"><option value="expense">Gasto</option><option value="income">Receita</option></select></label>
+      <label for="description">Descrição<input id="description" name="description" maxlength="120" placeholder="Ex.: Café, salário..." required></label>
+      <div class="form-row"><label for="amount">Valor (R$)<input id="amount" name="amount" type="number" inputmode="decimal" min="0.01" max="9999999999.99" step="0.01" placeholder="0,00" required></label><label for="date">Data<input id="date" name="date" type="date" required></label></div>
+      <label for="category">Categoria<select id="category" name="category"><option value="food">Alimentação</option><option value="transport">Transporte</option><option value="home">Casa</option><option value="health">Saúde</option><option value="leisure">Lazer</option><option value="bills">Contas</option><option value="other">Outros</option></select></label>
+      <p id="form-status" class="status" role="status" aria-live="polite"></p>
+      <button id="save" class="button primary" type="submit">Salvar movimentação <span>↗</span></button>
+    </form>
+  </dialog>
+</body>
+</html>

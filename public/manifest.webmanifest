@@ -1,0 +1,10 @@
+{
+  "name": "Meu Bolso",
+  "short_name": "Meu Bolso",
+  "description": "Seus gastos, mesmo quando a internet falha.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0810",
+  "theme_color": "#0b0810"
+}
